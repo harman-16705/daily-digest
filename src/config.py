@@ -22,7 +22,7 @@ def _require(key: str) -> str:
 @dataclass(frozen=True)
 class Config:
     # API Keys
-    google_api_key: str = field(default_factory=lambda: _require("GOOGLE_API_KEY"))
+    anthropic_api_key: str = field(default_factory=lambda: _require("ANTHROPIC_API_KEY"))
     news_api_key: str = field(default_factory=lambda: _require("NEWS_API_KEY"))
     gnews_api_key: str = field(default_factory=lambda: os.getenv("GNEWS_API_KEY", ""))
     resend_api_key: str = field(default_factory=lambda: _require("RESEND_API_KEY"))
@@ -37,7 +37,7 @@ class Config:
     news_categories: list = field(default_factory=lambda: os.getenv(
         "NEWS_CATEGORIES", "technology,health,business,science,general"
     ).split(","))
-    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-1.5-flash"))
+    claude_model: str = field(default_factory=lambda: os.getenv("CLAUDE_MODEL", "claude-haiku-4-5-20251001"))
     articles_per_category: int = field(default_factory=lambda: int(os.getenv("ARTICLES_PER_CATEGORY", "5")))
 
     # RSS Feeds (curated defaults — add/remove freely)

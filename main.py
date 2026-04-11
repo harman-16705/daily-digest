@@ -72,7 +72,7 @@ def run_pipeline(preview: bool = False, dry_run: bool = False) -> bool:
         return False
 
     # ── STAGE 2: LangChain Summarization Pipeline ─────────────────────────────
-    print("▶ Stage 2/4  Running LangChain LCEL pipeline (Gemini)...")
+    print("▶ Stage 2/4  Running LangChain LCEL pipeline (Claude)...")
     try:
         summaries, world_summary = run_full_summarization_pipeline(grouped_articles)
         print(f"  ✓ {len(summaries)} categories summarized\n")

@@ -296,7 +296,7 @@ def _build_footer() -> str:
     return f"""
     <div style="background:#0f172a;padding:28px 32px;text-align:center;border-top:1px solid #1e293b;">
         <p style="color:#64748b;font-size:12px;margin:0 0 8px;line-height:1.6;">You're receiving this because you set up Daily Digest.</p>
-        <p style="color:#64748b;font-size:12px;margin:0 0 16px;line-height:1.6;">Built with LangChain + Gemini · Delivered at 7:30 AM IST daily</p>
+        <p style="color:#64748b;font-size:12px;margin:0 0 16px;line-height:1.6;">Built with LangChain + Claude · Delivered at 7:30 AM IST daily</p>
         <p style="color:#475569;font-size:10px;margin:0;line-height:1.5;">To unsubscribe, modify your .env config.</p>
     </div>
     """
@@ -374,7 +374,7 @@ def build_plain_text_email(digest: DigestOutput) -> str:
     lines += [
         "=" * 60,
         f"  Generated from {_count_total_articles(digest)} articles",
-        "  Built with LangChain + Gemini",
+        "  Built with LangChain + Claude",
         "  Delivered at 7:30 AM IST daily",
         "",
     ]

@@ -13,6 +13,7 @@ ENV/
 .env
 .env.local
 .env.*.local
+# Note: .env.example should NOT contain real secrets - use placeholder values only
 
 # IDE
 .idea/

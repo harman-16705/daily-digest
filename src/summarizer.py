@@ -11,7 +11,7 @@ Architecture:
   ChatPromptTemplate                ← system + user prompt
       │
       ▼
-  ChatGoogleGenerativeAI            ← Gemini 1.5 Flash (free tier)
+  ChatAnthropic                     ← Claude (Haiku by default)
       │
       ▼
   StrOutputParser                   ← clean string
@@ -31,7 +31,7 @@ from datetime import datetime
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_anthropic import ChatAnthropic
 
 from .config import cfg
 from .models import Article, CategorySummary, DigestOutput
@@ -55,16 +55,16 @@ CATEGORY_EMOJI = {
 # LLM Setup
 # ─────────────────────────────────────────────────────────────────────────────
 
-def get_llm() -> ChatGoogleGenerativeAI:
+def get_llm() -> ChatAnthropic:
     """
-    Returns a configured Gemini LLM instance.
+    Returns a configured Claude LLM instance.
     Temperature 0.3 → factual but not robotic.
     """
-    return ChatGoogleGenerativeAI(
-        model=cfg.gemini_model,
-        google_api_key=cfg.google_api_key,
+    return ChatAnthropic(
+        model=cfg.claude_model,
+        api_key=cfg.anthropic_api_key,
         temperature=0.3,
-        max_output_tokens=1024,
+        max_tokens=1024,
     )
 
 
@@ -259,7 +259,7 @@ def summarize_category(
             emoji=CATEGORY_EMOJI.get(category, "📰"),
             headline=f"{category} summary unavailable",
             bullets=[f"Error generating summary: {str(e)[:100]}"],
-            why_it_matters="Please check your GOOGLE_API_KEY and network.",
+            why_it_matters="Please check your ANTHROPIC_API_KEY and network.",
             articles_used=articles_used,
         )
 
